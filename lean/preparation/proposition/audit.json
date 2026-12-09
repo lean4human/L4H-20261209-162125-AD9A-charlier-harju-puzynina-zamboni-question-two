@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 is empty, so evaluating a purported word at index zero excludes that case. Unary alphabets remain in scope.",
+      "clause": "word-domain",
+      "conclusion": "The implication is required for each word after the periodicity and geometric hypotheses hold.",
+      "definitions": "A bijective renaming identifies any finite alphabet of size k with Fin k and preserves word occurrences and all letter counts.",
+      "dependencies": "Naturals index the Lean stream from zero. The paper labels letters from one, and the two index conventions describe the same ordered word.",
+      "hypotheses": "The hypothesis supplies a right-infinite word. Section 2 takes an alphabet to be a finite nonempty set.",
+      "nonvacuity": "The constant unary word and the alternating binary word both inhabit the quantified type.",
+      "quantifiers": "The universal binders range over every alphabet size and every right-infinite word over that alphabet.",
+      "scope_and_credit": "The domain follows §2 and the opening sentence of Question 2 in §7. It includes every finite nonempty alphabet up to renaming.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial prefix may be empty, and strict increase makes every subsequent block positive in length and the cuts unbounded.",
+      "clause": "bounded-weak-abelian-periodicity",
+      "conclusion": "BoundedWeakAbelianPeriodic w is the first antecedent of the implication posed in Question 2.",
+      "definitions": "Strictly increasing cuts in the naturals partition the tail from t 0 into adjacent nonempty blocks. Equal frequencies are checked letter by letter.",
+      "dependencies": "The definition uses contiguous factors and WeakAbelianEquiv, whose nonempty lists allow exact cross multiplication of frequencies.",
+      "hypotheses": "The tail and its block bound are those in Definition 1. Equality to the first block implies pairwise frequency equality.",
+      "nonvacuity": "The alternating binary word has cuts at the even indices, giving blocks of length two with the same frequency vector.",
+      "quantifiers": "There exist a sequence of cut positions and a single natural bound. Every consecutive block obeys that bound and has the first block’s frequencies.",
+      "scope_and_credit": "Definition 1 in §2 supplies the finite-prefix and bounded-block interpretation used by Charlier, Harju, Puzynina and Zamboni in §7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length-one words have no proper nonempty prefix. If a prefix agrees in frequency with the whole word, its complementary proper suffix has the same frequency by additivity of counts.",
+      "clause": "weak-abelian-border",
+      "conclusion": "The negation of existence of such a border selects weakly abelian unbordered factors in wishpool_target_prop.",
+      "definitions": "Prefix take and suffix drop implement the selected border candidates. Frequency equality is the equality of count divided by positive length, cross multiplied in ℕ.",
+      "dependencies": "The definition uses List.take, List.drop, list lengths and WeakAbelianEquiv. The positivity conditions justify clearing both denominators.",
+      "hypotheses": "The bounds require both candidates to be nonempty, with a strict upper bound for the prefix length and an inclusive upper bound for the suffix length.",
+      "nonvacuity": "The two-letter word 00 has matching length-one prefix and suffix. The one-letter word 0 lacks any nonempty proper prefix.",
+      "quantifiers": "The natural witnesses r and s choose the respective lengths. The frequency equality runs over each alphabet letter.",
+      "scope_and_credit": "Section 1 specifies a proper prefix and a suffix with the same letter frequencies. Section 2 defines frequencies for nonempty words.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-length prefix places the graph at the origin. Every vertex is included, and each segment fills in the path between vertices.",
+      "clause": "prefix-graph",
+      "conclusion": "This graph provides both the points tested for cylinder containment and the set supported by each tangential hyperplane.",
+      "definitions": "parikhPoint w n counts each letter in factor w 0 n and places the real-valued counts in EuclideanSpace ℝ (Fin k).",
+      "dependencies": "The formula uses factor, letterCount and WithLp.toLp for the real coordinate vector, and segment for the affine interpolation.",
+      "hypotheses": "Reading the next letter increments its own coordinate by one, using the unit-vector convention given in §2.",
+      "nonvacuity": "In the alternating binary example the initial vertices are (0,0), (1,0), and (1,1) in the unit-coordinate convention.",
+      "quantifiers": "The graph is the union over all natural prefix indices of the closed real segments between consecutive prefix count vectors.",
+      "scope_and_credit": "Section 2 explicitly permits unit-coordinate steps. Its binary illustration uses different independent integer steps and represents the same prefix progression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base point has real coordinates. Since the graph contains the origin and distance is nonnegative, a valid witness radius is nonnegative. Radius zero is permitted.",
+      "clause": "rational-axis-cylinder",
+      "conclusion": "The cylinder and its shared direction are supplied by the geometric antecedent to the conclusion of Question 2.",
+      "definitions": "The axis is the affine line x₀ + ℝ • a. RationalDirection requires a nonzero vector with each coordinate the coercion of a rational number.",
+      "dependencies": "The formal definition uses Metric.infDist, EuclideanSpace and affine lines parameterized by real scalar multiplication.",
+      "hypotheses": "The infimum distance to the nonempty closed line is the Euclidean distance used in the inclusive cylinder inequality in §4.",
+      "nonvacuity": "The constant unary word lies in a zero-radius cylinder. The alternating binary word stays a bounded distance from the diagonal of rational direction (1,1).",
+      "quantifiers": "There exist a base point, a direction, and one radius bound such that every point of the graph satisfies the distance inequality.",
+      "scope_and_credit": "The cylinder and rational coefficients are drawn from §4 and Question 2. Rational coefficients constrain the axis direction and leave its offset real.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A touched hyperplane with contacts on different parallel lines need not select a tangential line. A qualifying tangential line may lie inside the cylinder.",
+      "clause": "tangential-line",
+      "conclusion": "Exactly the lines meeting the supporting-plane and contact conditions are subject to the bounded-gap requirement.",
+      "definitions": "A nonzero real normal determines the hyperplane, and orthogonality to the axis direction makes the hyperplane parallel to that direction.",
+      "dependencies": "The row depends on the polygonal graph, the same axis direction as cylinder containment, and the real Euclidean inner product.",
+      "hypotheses": "The entire proposed line is contained in the hyperplane and all graph contacts with the hyperplane are contained in that line.",
+      "nonvacuity": "For the alternating binary word, the two supporting lines are y = x and y = x − 1 in unit-step coordinates, each containing its graph contacts.",
+      "quantifiers": "For a given parallel line there exist a normal and level. Every graph point lies in the closed supporting halfspace and some graph point attains equality.",
+      "scope_and_credit": "The definition in §4 is for tangency to the graph. The paper expressly allows a line in the interior of the bounding cylinder.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An initial waiting time is absorbed in the bound. A line containing every vertex allows D = 0, and an empty family of tangential lines satisfies the universal condition.",
+      "clause": "bounded-tangential-gaps",
+      "conclusion": "This recurrence is part of GeometricHypotheses w. The two weak inequalities place the witness in the closed forward window.",
+      "definitions": "A visit is membership of the prefix vertex in the line. An interior segment contact with a supporting hyperplane forces both endpoints to be contacts by affine linearity.",
+      "dependencies": "The window uses natural prefix indices and is tied to parikhPoint and IsTangentialLine. Contacts along an entire segment include its endpoint vertices.",
+      "hypotheses": "The recurrence condition uses all tangential lines associated with the chosen cylinder axis, with a bound available separately for each line.",
+      "nonvacuity": "For the alternating binary word the lower and upper contacts alternate at vertex indices, so the lines have a visit in each window of two consecutive indices.",
+      "quantifiers": "For every tangential line there exists a bound D, followed by every natural starting index n and a witness index m that may depend on n.",
+      "scope_and_credit": "Section 4 proves bounded gaps using consecutive indices n₁ and n₂ on the line, and §7 includes the same visit condition in Question 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Including the empty factor would add at most one element and preserves finiteness. Repeated occurrences of a single word give only one set element.",
+      "clause": "finitely-many-unbordered-factors",
+      "conclusion": "Finite length bounds the number of possible factors over Fin k, and a finite set of words has bounded lengths. The Lean target fixes the positive implication asked in §7.",
+      "definitions": "A contiguous factor is the list of n symbols starting at position i. Nonemptiness and absence of the defined weak abelian border select the set.",
+      "dependencies": "The conclusion uses factor, WeakAbelianBordered and Set.Finite. Any use of the cited refutation goes in a separate proof of the negated target.",
+      "hypotheses": "The conclusion follows in the proposed implication from bounded weak abelian periodicity together with both geometric requirements.",
+      "nonvacuity": "The constant unary word has the single letter as an unbordered factor. Every longer factor of that word has a length-one border.",
+      "quantifiers": "Finiteness is tested on the set of distinct words u. Existential positions and lengths witness occurrence of each included word.",
+      "scope_and_credit": "The four authors pose the converse of Theorem 3 in Question 2. Their Remark 1 gives the binary equal-frequency case, and TrureTuring supplies a general refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f7601d81b55ff8e9eba777499c7fa49bbba875b0f47c9c8ed29d9a142929bd7b",
+  "repository": "lean4human/L4H-20261209-162125-AD9A-charlier-harju-puzynina-zamboni-question-two",
+  "reviewer_operation": "site-review-IhbNJeWZF7FAklBL8Rlp5CM4N9LC_iF1oAGqqKgswj0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 2 on PDF p. 13 is the converse of Theorem 3 on p. 7. The frozen statement and assumptions cover the right-infinite finite-alphabet domain, the weak border definition and bounded periodic decomposition, the complete prefix graph, its rational-axis cylinder and supporting tangential lines, bounded visits for each line, and finiteness of distinct unbordered factors. Each of these obligations is anchored to a verbatim README.md excerpt and a verbatim Target.lean fragment. The finite-prefix, nonempty-block and nonempty-frequency conventions follow §§1–2. Section 4 supplies the geometric conventions and the prefix indices for visits.",
+  "source_digest": "c5e34b25ccd4473fa4c7b3f1fe533966c8dd11c1e096c6fec7574f858a4ce518",
+  "target_id": "proposition"
+}
