@@ -24,6 +24,30 @@
           "value": "定理 3 给出了弱阿贝尔无边界因子有限时的周期性和几何条件。本题问这些条件是否也能保证此类因子的长度有界。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty alphabet has no right-infinite word. A finite initial prefix may be empty. Whole-word suffixes are allowed, tangential support uses attained equality, and the gap interval includes both endpoints.",
+        "correspondence": {
+          "conclusion": "The set of distinct nonempty weakly abelian unbordered factors of the word is finite.",
+          "correspondence": "An alphabet relabeling gives Fin k. Cut indices encode the block decomposition, and the unit-vector graph is the paper’s explicit k-letter encoding. Supporting hyperplane contacts in segment interiors force contact at both endpoints, matching the prefix-index visits.",
+          "definitions": "The target uses normalized letter counts for borders and periodic blocks, prefix Parikh vectors for the graph, distance to its axis for the cylinder, and a supporting hyperplane for each tangential line.",
+          "hypotheses": "The antecedents are bounded weak abelian periodicity, containment in a cylinder with rational axis direction, and bounded gaps of visits to each tangential line for that direction.",
+          "reviewer": "site-review-IhbNJeWZF7FAklBL8Rlp5CM4N9LC_iF1oAGqqKgswj0",
+          "scope": "The general question covers arbitrary finite alphabets. Remark 1 resolves the binary equal-frequency restriction, and the separate unequal-frequency binary question is recorded there. The ternary result refutes the universal implication.",
+          "source_statement": "Question 2, arXiv:1501.07464v1, §7, PDF p. 13, asks the converse of Theorem 3 using the definitions in §§1, 2 and 4."
+        },
+        "dependencies": "The frozen file imports Mathlib for Euclidean space, real segments and infimum distance. The mathematical scope follows the authors’ weak border definition, Definition 1, and their cylinder and tangential line definitions.",
+        "domains": "Natural indices represent a right-infinite word. Fin k enumerates the alphabet. The ambient graph space is k-dimensional real Euclidean space, with a nonzero direction having rational coordinates.",
+        "evidence": {
+          "audit_sha256": "e38625f4383c6bb34ee0171aa6e626c9749f87d12f5049d1b94db8f16f407068",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f7601d81b55ff8e9eba777499c7fa49bbba875b0f47c9c8ed29d9a142929bd7b"
+        },
+        "nonvacuity": "The constant unary word and the alternating binary word furnish instances of the antecedents. The latter has repeated contacts with both extremal parallel support lines, so the recurrence condition can be nonvacuous.",
+        "preparer": "site-publication-4eb77db8231b9061abdc694737074796811878c3",
+        "reviewer": "site-review-IhbNJeWZF7FAklBL8Rlp5CM4N9LC_iF1oAGqqKgswj0",
+        "source_sha256": "c5e34b25ccd4473fa4c7b3f1fe533966c8dd11c1e096c6fec7574f858a4ce518",
+        "target_digest": "c995fae62ced51c89ed845b2df76fd104f05024509a5a188fcf758a93033b2e2"
+      },
       "source": {
         "authors": [
           "Émilie Charlier",
@@ -37,7 +61,7 @@
         "revision": "4eb77db8231b9061abdc694737074796811878c3",
         "sha256": "c5e34b25ccd4473fa4c7b3f1fe533966c8dd11c1e096c6fec7574f858a4ce518"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c995fae62ced51c89ed845b2df76fd104f05024509a5a188fcf758a93033b2e2"
     }
   }
