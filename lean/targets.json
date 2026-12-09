@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-162125-AD9A-charlier-harju-puzynina-zamboni-question-two",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $w$ be a right-infinite bounded weakly abelian periodic word over a $k$-letter alphabet. Suppose its graph $G_w$ lies in a cylinder in $\\mathbb{R}^k$ whose axis has rational direction, and $G_w$ visits each tangential line with bounded gaps. Must $w$ have only finitely many distinct weakly abelian unbordered factors?",
+          "title": "Charlier–Harju–Puzynina–Zamboni Question 2 on weakly abelian unbordered factors",
+          "value": "The question asks whether the recurrence and geometry forced by Theorem 3 also suffice to bound the lengths of weakly abelian unbordered factors."
+        },
+        "zh": {
+          "statement": "设 $w$ 是 $k$ 字母表上的右无限有界弱阿贝尔周期词。假设其图形 $G_w$ 位于 $\\mathbb{R}^k$ 中一个轴线方向为有理向量的柱体内，且 $G_w$ 在每条切线上的到访间隔均有界。$w$ 是否只有有限多个不同的弱阿贝尔无边界因子？",
+          "title": "Charlier–Harju–Puzynina–Zamboni 第 2 题：弱阿贝尔无边界因子",
+          "value": "定理 3 给出了弱阿贝尔无边界因子有限时的周期性和几何条件。本题问这些条件是否也能保证此类因子的长度有界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Émilie Charlier",
+          "Tero Harju",
+          "Svetlana Puzynina",
+          "Luca Q. Zamboni"
+        ],
+        "locator": "arXiv:1501.07464v1, §7, Question 2, PDF p. 13. See §1, p. 1 for weak abelian borders, §2, pp. 2–3 for Definition 1 and the word graph, and §4, p. 7 for cylinders, tangential lines and Theorem 3.",
+        "path": "README.md",
+        "prior_credit": "Charlier, Harju, Puzynina and Zamboni posed Question 2 as the converse of Theorem 3 and gave a positive answer for the binary equal-frequency case in Remark 1. TrureTuring formalized a ternary counterexample in D5.S1.Words.AbelianBorders.AbelianBorderQuestion.result.",
+        "revision": "4eb77db8231b9061abdc694737074796811878c3",
+        "sha256": "c5e34b25ccd4473fa4c7b3f1fe533966c8dd11c1e096c6fec7574f858a4ce518"
+      },
+      "state": "preparing",
+      "target_digest": "c995fae62ced51c89ed845b2df76fd104f05024509a5a188fcf758a93033b2e2"
+    }
+  }
 }
