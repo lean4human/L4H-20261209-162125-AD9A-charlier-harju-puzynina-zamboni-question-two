@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $w$ be a right-infinite bounded weakly abelian periodic word over a $k$-letter alphabet.",
+      "id": "word-domain",
+      "lean_fragment": "∀ (k : ℕ) (w : ℕ → Fin k),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bounded weak abelian periodicity means that after a finite prefix, $w$ splits into consecutive nonempty blocks with a common letter-frequency vector and a common upper bound on their lengths.",
+      "id": "bounded-weak-abelian-periodicity",
+      "lean_fragment": "∃ (t : ℕ → ℕ) (C : ℕ), StrictMono t ∧ (∀ i, t (i + 1) - t i ≤ C) ∧\n    ∀ i, WeakAbelianBorderQuestion.WeakAbelianEquiv\n      (WeakAbelianBorderQuestion.factor w (t i) (t (i + 1) - t i))\n      (WeakAbelianBorderQuestion.factor w (t 0) (t 1 - t 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite nonempty word is weakly abelian bordered if a nonempty proper prefix and a nonempty suffix have equal letter frequencies. The suffix may be the whole word.",
+      "id": "weak-abelian-border",
+      "lean_fragment": "∃ r s : ℕ, 1 ≤ r ∧ r < u.length ∧ 1 ≤ s ∧ s ≤ u.length ∧\n    WeakAbelianBorderQuestion.WeakAbelianEquiv (u.take r) (u.drop (u.length - s))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The point $G_w(n)$ is the vector of letter counts in the length-$n$ prefix, and $G_w$ joins consecutive points by segments.",
+      "id": "prefix-graph",
+      "lean_fragment": "⋃ n, segment ℝ (WeakAbelianBorderQuestion.parikhPoint w n)\n    (WeakAbelianBorderQuestion.parikhPoint w (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose its graph $G_w$ lies in a cylinder in $\\mathbb{R}^k$ whose axis has rational direction",
+      "id": "rational-axis-cylinder",
+      "lean_fragment": "∃ (x₀ a : EuclideanSpace ℝ (Fin k)) (M : ℝ), WeakAbelianBorderQuestion.RationalDirection a ∧\n    (∀ x ∈ WeakAbelianBorderQuestion.graph w,\n      Metric.infDist x (WeakAbelianBorderQuestion.line x₀ a) ≤ M)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A tangential line is parallel to that axis and lies in a supporting hyperplane parallel to the axis that meets $G_w$. It contains every point of $G_w$ in the supporting hyperplane.",
+      "id": "tangential-line",
+      "lean_fragment": "∃ (b : EuclideanSpace ℝ (Fin k)) (d : ℝ), b ≠ 0 ∧ inner ℝ b a = 0 ∧\n    (∀ x ∈ WeakAbelianBorderQuestion.graph w, d ≤ inner ℝ b x) ∧\n    (∃ x ∈ WeakAbelianBorderQuestion.graph w, inner ℝ b x = d) ∧\n    WeakAbelianBorderQuestion.line y a ⊆ {x | inner ℝ b x = d} ∧\n    ∀ x ∈ WeakAbelianBorderQuestion.graph w, inner ℝ b x = d →\n      x ∈ WeakAbelianBorderQuestion.line y a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each such line there is a bound $D$ such that for every $n$ some $m$ with $n\\le m\\le n+D$ has $G_w(m)$ on the line.",
+      "id": "bounded-tangential-gaps",
+      "lean_fragment": "∀ y, WeakAbelianBorderQuestion.IsTangentialLine w a y →\n      ∃ D : ℕ, ∀ n, ∃ m, n ≤ m ∧ m ≤ n + D ∧\n        WeakAbelianBorderQuestion.parikhPoint w m ∈ WeakAbelianBorderQuestion.line y a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $w$ have only finitely many distinct weakly abelian unbordered factors?",
+      "id": "finitely-many-unbordered-factors",
+      "lean_fragment": "{u : List (Fin k) | (∃ i n, u = WeakAbelianBorderQuestion.factor w i n) ∧\n      u ≠ [] ∧ ¬ WeakAbelianBorderQuestion.WeakAbelianBordered u}.Finite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4eb77db8231b9061abdc694737074796811878c3",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target formalizes the authors’ positive implication over each finite alphabet. Its hypotheses express bounded weak abelian periodicity and the graph conditions, and its conclusion is finiteness of the set of distinct weakly abelian unbordered factors.",
+      "credit": "Émilie Charlier, Tero Harju, Svetlana Puzynina and Luca Q. Zamboni pose Question 2 in §7 of arXiv:1501.07464v1 and prove the binary equal-frequency case in Remark 1. The general ternary refutation is recorded in TrureTuring.",
+      "motivation": "Theorem 3 derives bounded weak abelian periodicity and constraints on the graph from finiteness of the weakly abelian unbordered factors. Question 2 asks whether those conditions also suffice for finiteness.",
+      "statement": "Let $w$ be a right-infinite bounded weakly abelian periodic word over a $k$-letter alphabet. Suppose its graph $G_w$ lies in a cylinder in $\\mathbb{R}^k$ whose axis has rational direction, and $G_w$ visits each tangential line with bounded gaps. Must $w$ have only finitely many distinct weakly abelian unbordered factors?",
+      "title": "Charlier–Harju–Puzynina–Zamboni Question 2 on weakly abelian unbordered factors"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题量化有限字母表及其右无限词，陈述有界弱阿贝尔周期性和词图几何条件能否推出弱阿贝尔无边界因子集合有限。",
+      "credit": "Émilie Charlier、Tero Harju、Svetlana Puzynina 与 Luca Q. Zamboni 在 arXiv:1501.07464v1 第 7 节提出第 2 题，在注 1 证明二元等频情形。TrureTuring 登记了用三字母词取得的一般情形否证。",
+      "motivation": "定理 3 从弱阿贝尔无边界因子有限推出有界弱阿贝尔周期性及词图的几何条件。第 2 题问这些条件能否反过来推出该类因子有限。",
+      "statement": "设 $w$ 是 $k$ 字母表上的右无限有界弱阿贝尔周期词。假设其图形 $G_w$ 位于 $\\mathbb{R}^k$ 中一个轴线方向为有理向量的柱体内，且 $G_w$ 在每条切线上的到访间隔均有界。$w$ 是否只有有限多个不同的弱阿贝尔无边界因子？",
+      "title": "Charlier–Harju–Puzynina–Zamboni 第 2 题：弱阿贝尔无边界因子"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-162125-AD9A-charlier-harju-puzynina-zamboni-question-two",
+  "review_scope": {
+    "boundary_cases": "The empty alphabet has no right-infinite word. A finite initial prefix may be empty. Whole-word suffixes are allowed, tangential support uses attained equality, and the gap interval includes both endpoints.",
+    "correspondence": {
+      "conclusion": "The set of distinct nonempty weakly abelian unbordered factors of the word is finite.",
+      "correspondence": "An alphabet relabeling gives Fin k. Cut indices encode the block decomposition, and the unit-vector graph is the paper’s explicit k-letter encoding. Supporting hyperplane contacts in segment interiors force contact at both endpoints, matching the prefix-index visits.",
+      "definitions": "The target uses normalized letter counts for borders and periodic blocks, prefix Parikh vectors for the graph, distance to its axis for the cylinder, and a supporting hyperplane for each tangential line.",
+      "hypotheses": "The antecedents are bounded weak abelian periodicity, containment in a cylinder with rational axis direction, and bounded gaps of visits to each tangential line for that direction.",
+      "reviewer": "site-review-IhbNJeWZF7FAklBL8Rlp5CM4N9LC_iF1oAGqqKgswj0",
+      "scope": "The general question covers arbitrary finite alphabets. Remark 1 resolves the binary equal-frequency restriction, and the separate unequal-frequency binary question is recorded there. The ternary result refutes the universal implication.",
+      "source_statement": "Question 2, arXiv:1501.07464v1, §7, PDF p. 13, asks the converse of Theorem 3 using the definitions in §§1, 2 and 4."
+    },
+    "dependencies": "The frozen file imports Mathlib for Euclidean space, real segments and infimum distance. The mathematical scope follows the authors’ weak border definition, Definition 1, and their cylinder and tangential line definitions.",
+    "domains": "Natural indices represent a right-infinite word. Fin k enumerates the alphabet. The ambient graph space is k-dimensional real Euclidean space, with a nonzero direction having rational coordinates.",
+    "nonvacuity": "The constant unary word and the alternating binary word furnish instances of the antecedents. The latter has repeated contacts with both extremal parallel support lines, so the recurrence condition can be nonvacuous.",
+    "preparer": "site-publication-4eb77db8231b9061abdc694737074796811878c3",
+    "reviewer": "site-review-IhbNJeWZF7FAklBL8Rlp5CM4N9LC_iF1oAGqqKgswj0",
+    "source_sha256": "c5e34b25ccd4473fa4c7b3f1fe533966c8dd11c1e096c6fec7574f858a4ce518",
+    "target_digest": "c995fae62ced51c89ed845b2df76fd104f05024509a5a188fcf758a93033b2e2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Émilie Charlier",
+      "Tero Harju",
+      "Svetlana Puzynina",
+      "Luca Q. Zamboni"
+    ],
+    "locator": "arXiv:1501.07464v1, §7, Question 2, PDF p. 13. See §1, p. 1 for weak abelian borders, §2, pp. 2–3 for Definition 1 and the word graph, and §4, p. 7 for cylinders, tangential lines and Theorem 3.",
+    "path": "README.md",
+    "prior_credit": "Charlier, Harju, Puzynina and Zamboni posed Question 2 as the converse of Theorem 3 and gave a positive answer for the binary equal-frequency case in Remark 1. TrureTuring formalized a ternary counterexample in D5.S1.Words.AbelianBorders.AbelianBorderQuestion.result.",
+    "revision": "4eb77db8231b9061abdc694737074796811878c3",
+    "sha256": "c5e34b25ccd4473fa4c7b3f1fe533966c8dd11c1e096c6fec7574f858a4ce518"
+  },
+  "source_digest": "c5e34b25ccd4473fa4c7b3f1fe533966c8dd11c1e096c6fec7574f858a4ce518",
+  "sources": {
+    "README.md": {
+      "sha256": "c5e34b25ccd4473fa4c7b3f1fe533966c8dd11c1e096c6fec7574f858a4ce518"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Analysis.Convex.Segment\nimport Mathlib.Topology.MetricSpace.HausdorffDistance\n\n/-- Number of occurrences of a letter in a finite word. -/\ndef WeakAbelianBorderQuestion.letterCount {k : ℕ} (u : List (Fin k)) (a : Fin k) : ℕ :=\n  u.count a\n\n/-- Equal letter frequencies in two nonempty finite words, expressed by cross multiplication. -/\ndef WeakAbelianBorderQuestion.WeakAbelianEquiv {k : ℕ} (u v : List (Fin k)) : Prop :=\n  u ≠ [] ∧ v ≠ [] ∧\n    ∀ a, v.length * WeakAbelianBorderQuestion.letterCount u a =\n      u.length * WeakAbelianBorderQuestion.letterCount v a\n\n/-- The prefix is nonempty and proper. The suffix may be any nonempty suffix. -/\ndef WeakAbelianBorderQuestion.WeakAbelianBordered {k : ℕ} (u : List (Fin k)) : Prop :=\n  ∃ r s : ℕ, 1 ≤ r ∧ r < u.length ∧ 1 ≤ s ∧ s ≤ u.length ∧\n    WeakAbelianBorderQuestion.WeakAbelianEquiv (u.take r) (u.drop (u.length - s))\n\n/-- The contiguous factor of length n at position i. -/\ndef WeakAbelianBorderQuestion.factor {k : ℕ} (w : ℕ → Fin k) (i n : ℕ) : List (Fin k) :=\n  (List.range n).map fun j => w (i + j)\n\n/-- After a finite initial prefix, consecutive nonempty blocks have bounded lengths and\nthe same letter frequencies. -/\ndef WeakAbelianBorderQuestion.BoundedWeakAbelianPeriodic {k : ℕ} (w : ℕ → Fin k) : Prop :=\n  ∃ (t : ℕ → ℕ) (C : ℕ), StrictMono t ∧ (∀ i, t (i + 1) - t i ≤ C) ∧\n    ∀ i, WeakAbelianBorderQuestion.WeakAbelianEquiv\n      (WeakAbelianBorderQuestion.factor w (t i) (t (i + 1) - t i))\n      (WeakAbelianBorderQuestion.factor w (t 0) (t 1 - t 0))\n\n/-- The letter counts of the length-n prefix as a point in Euclidean k-space. -/\nnoncomputable def WeakAbelianBorderQuestion.parikhPoint {k : ℕ} (w : ℕ → Fin k)\n    (n : ℕ) : EuclideanSpace ℝ (Fin k) :=\n  WithLp.toLp 2 fun a =>\n    (WeakAbelianBorderQuestion.letterCount (WeakAbelianBorderQuestion.factor w 0 n) a : ℝ)\n\n/-- The polygonal path through consecutive prefix Parikh vectors. -/\ndef WeakAbelianBorderQuestion.graph {k : ℕ} (w : ℕ → Fin k) :\n    Set (EuclideanSpace ℝ (Fin k)) :=\n  ⋃ n, segment ℝ (WeakAbelianBorderQuestion.parikhPoint w n)\n    (WeakAbelianBorderQuestion.parikhPoint w (n + 1))\n\n/-- The line through x₀ with direction a. -/\ndef WeakAbelianBorderQuestion.line {k : ℕ} (x₀ a : EuclideanSpace ℝ (Fin k)) :\n    Set (EuclideanSpace ℝ (Fin k)) :=\n  {x | ∃ t : ℝ, x = x₀ + t • a}\n\n/-- A nonzero direction with rational coordinates. -/\ndef WeakAbelianBorderQuestion.RationalDirection {k : ℕ} (a : EuclideanSpace ℝ (Fin k)) : Prop :=\n  a ≠ 0 ∧ ∀ i, ∃ q : ℚ, a i = q\n\n/-- The line lies in an axis-parallel supporting hyperplane and contains every graph\npoint in that hyperplane. The supporting hyperplane meets the graph. -/\ndef WeakAbelianBorderQuestion.IsTangentialLine {k : ℕ} (w : ℕ → Fin k)\n    (a y : EuclideanSpace ℝ (Fin k)) : Prop :=\n  ∃ (b : EuclideanSpace ℝ (Fin k)) (d : ℝ), b ≠ 0 ∧ inner ℝ b a = 0 ∧\n    (∀ x ∈ WeakAbelianBorderQuestion.graph w, d ≤ inner ℝ b x) ∧\n    (∃ x ∈ WeakAbelianBorderQuestion.graph w, inner ℝ b x = d) ∧\n    WeakAbelianBorderQuestion.line y a ⊆ {x | inner ℝ b x = d} ∧\n    ∀ x ∈ WeakAbelianBorderQuestion.graph w, inner ℝ b x = d →\n      x ∈ WeakAbelianBorderQuestion.line y a\n\n/-- The graph lies in a cylinder with rational axis direction. Each tangential line\nhas a bound on gaps between prefix indices at which the graph visits it. -/\ndef WeakAbelianBorderQuestion.GeometricHypotheses {k : ℕ} (w : ℕ → Fin k) : Prop :=\n  ∃ (x₀ a : EuclideanSpace ℝ (Fin k)) (M : ℝ), WeakAbelianBorderQuestion.RationalDirection a ∧\n    (∀ x ∈ WeakAbelianBorderQuestion.graph w,\n      Metric.infDist x (WeakAbelianBorderQuestion.line x₀ a) ≤ M) ∧\n    ∀ y, WeakAbelianBorderQuestion.IsTangentialLine w a y →\n      ∃ D : ℕ, ∀ n, ∃ m, n ≤ m ∧ m ≤ n + D ∧\n        WeakAbelianBorderQuestion.parikhPoint w m ∈ WeakAbelianBorderQuestion.line y a\n\n/-- The positive answer to Question 2 of Charlier, Harju, Puzynina and Zamboni,\narXiv:1501.07464v1, p. 13. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (w : ℕ → Fin k),\n    WeakAbelianBorderQuestion.BoundedWeakAbelianPeriodic w →\n    WeakAbelianBorderQuestion.GeometricHypotheses w →\n    {u : List (Fin k) | (∃ i n, u = WeakAbelianBorderQuestion.factor w i n) ∧\n      u ≠ [] ∧ ¬ WeakAbelianBorderQuestion.WeakAbelianBordered u}.Finite\n",
+    "state": "preparing",
+    "target_digest": "c995fae62ced51c89ed845b2df76fd104f05024509a5a188fcf758a93033b2e2"
+  },
+  "target_id": "proposition"
+}
